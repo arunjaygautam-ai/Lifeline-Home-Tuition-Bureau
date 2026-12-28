@@ -222,6 +222,10 @@ export default function Admin() {
   const [boardFilter, setBoardFilter] = useState('ALL');
   const [locationFilter, setLocationFilter] = useState('ALL');
 
+  // Search & filter state (Tutor Enquiries)
+  const [tutorSearchQuery, setTutorSearchQuery] = useState('');
+  const [tutorLocationFilter, setTutorLocationFilter] = useState('ALL');
+
   // Edit modal state
   const [editingEnquiry, setEditingEnquiry] = useState<StudentEnquiry | null>(null);
   const [editForm, setEditForm] = useState<EditFormState>({
@@ -432,6 +436,45 @@ export default function Admin() {
     setClassFilter('ALL');
     setBoardFilter('ALL');
     setLocationFilter('ALL');
+  };
+
+  const tutorLocationOptions = useMemo(() => {
+    const set = new Set<string>();
+    tutorEnquiries.forEach((e) => {
+      if (e.location?.trim()) set.add(e.location.trim());
+    });
+    return Array.from(set).sort((a, b) => a.localeCompare(b));
+  }, [tutorEnquiries]);
+
+  const hasActiveTutorFilters = Boolean(
+    tutorSearchQuery.trim() || tutorLocationFilter !== 'ALL'
+  );
+
+  const filteredTutorEnquiries = useMemo(() => {
+    const q = tutorSearchQuery.trim().toLowerCase();
+    return tutorEnquiries.filter((enq) => {
+      if (tutorLocationFilter !== 'ALL' && (enq.location?.trim() || '') !== tutorLocationFilter) {
+        return false;
+      }
+      if (!q) return true;
+      const haystack = [
+        enq.fullName,
+        enq.classesTeach,
+        enq.subjects,
+        enq.experience,
+        enq.location,
+        enq.mobile,
+      ]
+        .filter(Boolean)
+        .join(' ')
+        .toLowerCase();
+      return haystack.includes(q);
+    });
+  }, [tutorEnquiries, tutorSearchQuery, tutorLocationFilter]);
+
+  const clearTutorFilters = () => {
+    setTutorSearchQuery('');
+    setTutorLocationFilter('ALL');
   };
 
   const openEditModal = (enquiry: StudentEnquiry) => {
@@ -1076,6 +1119,58 @@ export default function Admin() {
           </div>
         )}
 
+        {activeTab === 'tutors' && (
+          <div className="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 mb-5">
+            <div className="grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
+              <div className="md:col-span-8 relative">
+                <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <input
+                  type="text"
+                  value={tutorSearchQuery}
+                  onChange={(e) => setTutorSearchQuery(e.target.value)}
+                  placeholder="Search tutor name, classes, subjects, experience, location, mobile..."
+                  className="w-full pl-10 pr-4 py-2.5 text-sm border border-slate-200 rounded-xl bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary-500/40 focus:border-primary-500 transition-colors"
+                />
+              </div>
+
+              <div className="md:col-span-4 flex items-center gap-2">
+                <select
+                  value={tutorLocationFilter}
+                  onChange={(e) => setTutorLocationFilter(e.target.value)}
+                  aria-label="Filter tutors by location"
+                  className="w-full px-3 py-2.5 text-sm border border-slate-200 rounded-xl bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary-500/40 focus:border-primary-500 transition-colors text-slate-700"
+                >
+                  <option value="ALL">All Locations</option>
+                  {tutorLocationOptions.map((opt) => (
+                    <option key={opt} value={opt}>
+                      {opt}
+                    </option>
+                  ))}
+                </select>
+
+                {hasActiveTutorFilters && (
+                  <button
+                    onClick={clearTutorFilters}
+                    className="px-3 py-2.5 text-xs font-semibold text-primary-600 hover:bg-primary-50 border border-primary-200 rounded-xl whitespace-nowrap transition-colors"
+                  >
+                    Clear
+                  </button>
+                )}
+              </div>
+            </div>
+
+            <div className="mt-3 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+              <span>
+                Showing <strong className="text-slate-700">{filteredTutorEnquiries.length}</strong> of{' '}
+                <strong className="text-slate-700">{tutorEnquiries.length}</strong> tutor inquiries
+              </span>
+              {tutorEnquiries.length >= MAX_ENQUIRY_DOCS && (
+                <span>Displaying the latest {MAX_ENQUIRY_DOCS} records</span>
+              )}
+            </div>
+          </div>
+        )}
+
         <div className="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
           {activeTab === 'students' ? (
             <div className="overflow-x-auto">
@@ -1209,14 +1304,16 @@ export default function Admin() {
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100 text-sm text-slate-700">
-                  {tutorEnquiries.length === 0 ? (
+                  {filteredTutorEnquiries.length === 0 ? (
                     <tr>
                       <td colSpan={8} className="p-8 text-center text-slate-500">
-                        No tutor enquiries yet.
+                        {tutorEnquiries.length === 0
+                          ? 'No tutor enquiries yet.'
+                          : 'No tutor enquiries match your search or filter.'}
                       </td>
                     </tr>
                   ) : (
-                    tutorEnquiries.map((enq) => (
+                    filteredTutorEnquiries.map((enq) => (
                       <tr key={enq.id} className="hover:bg-slate-50 transition-colors">
                         <td className="p-4 whitespace-nowrap">{formatDate(enq.createdAt)}</td>
                         <td className="p-4 font-medium">{enq.fullName}</td>
