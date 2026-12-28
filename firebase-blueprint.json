@@ -30,7 +30,8 @@
         "experience": { "type": "string", "minLength": 1, "maxLength": 100 },
         "location": { "type": "string", "minLength": 1, "maxLength": 200 },
         "mobile": { "type": "string", "minLength": 1, "maxLength": 120 },
-        "createdAt": { "type": "string", "format": "date-time", "description": "Firestore server timestamp" }
+        "createdAt": { "type": "string", "format": "date-time", "description": "Firestore server timestamp (immutable)" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Firestore server timestamp of last admin update" }
       },
       "required": ["fullName", "classesTeach", "subjects", "experience", "location", "mobile", "createdAt"]
     }

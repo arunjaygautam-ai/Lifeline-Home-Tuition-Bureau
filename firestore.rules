@@ -87,14 +87,15 @@ service cloud.firestore {
     // Validation blueprint for Tutor Enquiry (matches firebase-blueprint.json)
     function isValidTutorEnquiry(data) {
       return data.keys().hasAll(['fullName', 'classesTeach', 'subjects', 'experience', 'location', 'mobile', 'createdAt']) &&
-             data.keys().hasOnly(['fullName', 'classesTeach', 'subjects', 'experience', 'location', 'mobile', 'createdAt']) &&
+             data.keys().hasOnly(['fullName', 'classesTeach', 'subjects', 'experience', 'location', 'mobile', 'createdAt', 'updatedAt']) &&
              data.fullName is string && data.fullName.size() > 0 && data.fullName.size() <= 200 &&
              data.classesTeach is string && data.classesTeach.size() > 0 && data.classesTeach.size() <= 300 &&
              data.subjects is string && data.subjects.size() > 0 && data.subjects.size() <= 300 &&
              data.experience is string && data.experience.size() > 0 && data.experience.size() <= 100 &&
              data.location is string && data.location.size() > 0 && data.location.size() <= 200 &&
              data.mobile is string && data.mobile.size() > 0 && data.mobile.size() <= 120 &&
-             data.createdAt is timestamp;
+             data.createdAt is timestamp &&
+             (!('updatedAt' in data) || data.updatedAt is timestamp);
     }
 
     match /tutorEnquiries/{enquiryId} {
@@ -102,9 +103,24 @@ service cloud.firestore {
       allow list: if isAdmin();
       allow create: if isValidId(enquiryId) &&
                        isValidTutorEnquiry(incoming()) &&
+                       !('updatedAt' in incoming()) &&
                        incoming().createdAt == request.time;
-      allow update: if false;
-      allow delete: if false;
+      allow update: if isAdmin() &&
+                       isValidId(enquiryId) &&
+                       isValidTutorEnquiry(incoming()) &&
+                       incoming().createdAt == existing().createdAt &&
+                       'updatedAt' in incoming() &&
+                       incoming().updatedAt == request.time &&
+                       incoming().diff(existing()).affectedKeys().hasOnly([
+                         'fullName',
+                         'classesTeach',
+                         'subjects',
+                         'experience',
+                         'location',
+                         'mobile',
+                         'updatedAt'
+                       ]);
+      allow delete: if isAdmin() && isValidId(enquiryId);
     }
   }
 }
