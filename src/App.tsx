@@ -1,0 +1,40 @@
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import ReactGA from 'react-ga4';
+import Layout from './components/layout/Layout';
+import Home from './pages/Home';
+import About from './pages/About';
+import Contact from './pages/Contact';
+import Services from './pages/Services';
+import Admin from './pages/Admin';
+import NotFound from './pages/NotFound';
+import ScrollToTop from './components/ScrollToTop';
+import AnalyticsTracker from './components/AnalyticsTracker';
+
+const gaMeasurementId = import.meta.env.VITE_GA_MEASUREMENT_ID || "G-7T950VPZMF";
+if (gaMeasurementId) {
+  try {
+    ReactGA.initialize(gaMeasurementId);
+  } catch (err) {
+    console.warn("Analytics initialization skipped:", err);
+  }
+}
+
+export default function App() {
+  return (
+    <BrowserRouter>
+      <ScrollToTop />
+      <AnalyticsTracker />
+      <Routes>
+        <Route element={<Layout />}>
+          <Route path="/" element={<Home />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/services" element={<Services />} />
+          <Route path="/contact" element={<Contact />} />
+          <Route path="*" element={<NotFound />} />
+        </Route>
+        <Route path="/admin" element={<Admin />} />
+      </Routes>
+    </BrowserRouter>
+  );
+}
+

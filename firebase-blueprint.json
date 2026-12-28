@@ -1,0 +1,48 @@
+{
+  "entities": {
+    "StudentEnquiry": {
+      "title": "Student Enquiry",
+      "description": "Enquiry submitted by a parent or student for tuition.",
+      "type": "object",
+      "properties": {
+        "studentName": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "parentName": { "type": "string", "maxLength": 200 },
+        "studentClass": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "subjects": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "board": { "type": "string", "maxLength": 100 },
+        "school": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "location": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "address": { "type": "string", "maxLength": 500 },
+        "mobile": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Firestore server timestamp (immutable)" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Firestore server timestamp of last admin update" }
+      },
+      "required": ["studentName", "studentClass", "subjects", "school", "location", "mobile", "createdAt"]
+    },
+    "TutorEnquiry": {
+      "title": "Tutor Enquiry",
+      "description": "Enquiry submitted by a teacher to join as a tutor.",
+      "type": "object",
+      "properties": {
+        "fullName": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "classesTeach": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "subjects": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "experience": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "location": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "mobile": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Firestore server timestamp" }
+      },
+      "required": ["fullName", "classesTeach", "subjects", "experience", "location", "mobile", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/studentEnquiries/{enquiryId}": {
+      "schema": { "$ref": "#/entities/StudentEnquiry" },
+      "description": "Stores student and parent enquiries."
+    },
+    "/tutorEnquiries/{enquiryId}": {
+      "schema": { "$ref": "#/entities/TutorEnquiry" },
+      "description": "Stores tutor enquiries."
+    }
+  }
+}
