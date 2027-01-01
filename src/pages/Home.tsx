@@ -178,64 +178,25 @@ export default function Home() {
       {/* MOBILE ABOVE-THE-FOLD HERO */}
       <div className="flex flex-col min-h-[calc(100svh-176px)] md:min-h-0 bg-white">
         {/* Top Banner */}
-        <div className="w-full bg-[#ec2d5e] text-white text-center py-3.5 sm:py-4 md:py-2 px-3 text-[1.12rem] sm:text-2xl md:text-base font-extrabold md:font-bold leading-tight tracking-wide">
+        <div className="w-full bg-[#ec2d5e] text-white text-center py-3.5 sm:py-4 md:py-2.5 px-3 text-[1.12rem] sm:text-2xl md:text-lg font-extrabold md:font-bold leading-tight tracking-wide">
           Top Home Tuition Bureau of Patna
         </div>
 
         {/* HERO SECTION */}
-        <section className="relative w-full flex-1 md:flex-none flex flex-col pt-4 pb-4 md:py-6 bg-white overflow-hidden">
+        <section className="relative w-full flex-1 md:flex-none flex flex-col pt-4 pb-4 md:pt-6 md:pb-4 bg-white overflow-hidden">
           <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 relative z-10 w-full flex-1 flex flex-col">
-            <div className="max-w-6xl mx-auto w-full flex-1 flex flex-col gap-3.5 sm:gap-5 md:grid md:grid-cols-12 md:gap-6 lg:gap-10 md:items-center">
+            <div className="max-w-6xl mx-auto w-full flex-1 flex flex-col gap-3.5 sm:gap-5 md:gap-8">
               
-              <div className="md:col-span-5 text-center md:text-left flex flex-col justify-center md:gap-4">
-                <div>
-                  <h1 className="text-[1.95rem] sm:text-4xl md:text-[2rem] lg:text-[2.65rem] xl:text-[2.9rem] font-bold font-heading text-slate-900 leading-[1.15] md:leading-[1.12] mb-2 sm:mb-3 md:mb-3">
-                    Best Home Tuition Bureau of <span className="text-[#ec2d5e]">Patna</span>
-                  </h1>
-                  <p className="text-[0.98rem] sm:text-lg md:text-base lg:text-lg font-bold text-[#ec2d5e] leading-snug">
-                    1-on-1 Classes | All Classes and All Subjects | Serving Patna since 1990
-                  </p>
-                </div>
-
-                {/* Desktop-only trust highlights & quick actions */}
-                <div className="hidden md:flex flex-col gap-3.5 pt-1">
-                  <div className="grid grid-cols-3 gap-2.5">
-                    <div className="rounded-xl bg-[#fdf2f5] border border-[#f7c7d4] py-2.5 px-2 text-center">
-                      <div className="font-heading font-extrabold text-[#ec2d5e] text-base lg:text-lg leading-none">35+ Yrs</div>
-                      <div className="text-[11px] font-semibold text-slate-600 mt-1">Since 1990</div>
-                    </div>
-                    <div className="rounded-xl bg-amber-50 border border-amber-200 py-2.5 px-2 text-center">
-                      <div className="font-heading font-extrabold text-amber-600 text-base lg:text-lg leading-none">5.0 ★</div>
-                      <div className="text-[11px] font-semibold text-slate-600 mt-1">Top Rated</div>
-                    </div>
-                    <div className="rounded-xl bg-purple-50 border border-purple-200 py-2.5 px-2 text-center">
-                      <div className="font-heading font-extrabold text-[#7a52a3] text-base lg:text-lg leading-none">Free</div>
-                      <div className="text-[11px] font-semibold text-slate-600 mt-1">Demo Class</div>
-                    </div>
-                  </div>
-
-                  <div className="grid grid-cols-2 gap-3">
-                    <a
-                      href="#parents-inquiry"
-                      className="bg-[#7a52a3] hover:bg-[#67418e] text-white font-bold text-sm lg:text-base py-3 px-4 rounded-xl text-center shadow-md transition-colors"
-                    >
-                      Parents Inquiry
-                    </a>
-                    <a
-                      href="#tutor-inquiry"
-                      className="bg-[#ec2d5e] hover:bg-[#d31f4e] text-white font-bold text-sm lg:text-base py-3 px-4 rounded-xl text-center shadow-md transition-colors"
-                    >
-                      Tutor Inquiry
-                    </a>
-                  </div>
-
-                  <div className="rounded-xl bg-slate-50 border border-slate-200 px-3.5 py-2 text-center text-xs font-semibold text-slate-700 leading-snug">
-                    Nursery to Class 12 &bull; CBSE &bull; ICSE &bull; Bihar Board &bull; JEE &amp; NEET
-                  </div>
-                </div>
+              <div className="text-center">
+                <h1 className="text-[1.95rem] sm:text-4xl md:text-5xl font-bold font-heading text-slate-900 leading-[1.15] mb-2 sm:mb-3">
+                  Best Home Tuition Bureau of <span className="text-[#ec2d5e]">Patna</span>
+                </h1>
+                <p className="text-[0.98rem] sm:text-lg md:text-xl font-bold text-[#ec2d5e] leading-snug">
+                  1-on-1 Classes | All Classes and All Subjects | Serving Patna since 1990
+                </p>
               </div>
 
-              <div className="md:col-span-7 w-full flex justify-center md:justify-end">
+              <div className="max-w-6xl mx-auto w-full flex justify-center">
                 {/* Top Image/Banner side */}
                 <motion.div 
                   initial={{ opacity: 0, scale: 0.95 }} 
@@ -245,7 +206,7 @@ export default function Home() {
                   <img 
                     src="/banner.png" 
                     alt="Lifeline Home Tuition - Top Rated Home Tutors in Patna" 
-                    className="w-auto md:w-full max-w-full h-auto max-h-[38svh] md:max-h-[calc(100svh-200px)] object-contain block mx-auto rounded-2xl" 
+                    className="w-auto md:w-full max-w-full h-auto max-h-[38svh] md:max-h-none object-contain block mx-auto rounded-2xl" 
                     onError={(e) => {
                       const target = e.currentTarget;
                       if (target.src !== '/hero-image.jpeg') {
