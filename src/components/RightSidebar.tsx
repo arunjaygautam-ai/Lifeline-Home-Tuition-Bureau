@@ -4,7 +4,7 @@ import WhatsAppIcon from './icons/WhatsAppIcon';
 
 export default function RightSidebar() {
   return (
-    <div className="fixed right-0 top-1/2 -translate-y-1/2 flex flex-col gap-2 z-50 p-2">
+    <div className="hidden md:flex fixed right-0 top-1/2 -translate-y-1/2 flex-col gap-2 z-50 p-2">
       <motion.a 
         whileHover={{ scale: 1.1, x: -5 }}
         href="tel:+919934985213" 
